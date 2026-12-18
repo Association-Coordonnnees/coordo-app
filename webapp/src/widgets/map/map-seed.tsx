@@ -8,13 +8,13 @@ import {
 } from "@features/popup/renderPopup";
 
 import { LAYERS } from "@shared/api/layers";
-import { useMap } from "@shared/hooks/use-map-seed";
+import { useMap } from "@shared/hooks/use-map";
 import { useApi } from "@shared/hooks/useApi";
 
 import { MapBase } from "./map-base";
 
 export const MapSeed: FC = () => {
-  const { isReady, mapContainerRef, mapApiRef } = useMap();
+  const { isReady, mapApiRef, mapContainerRef } = useMap();
   // We need to pass the api as prop to the popup content, so we can fetch data from the catalog.
   // We can't call useApi() from inside the popup as it is created dynamically and not part of the React tree.
   const api = useApi();

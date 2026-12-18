@@ -24,6 +24,8 @@ def get_or_set_cached_response(cache_key, func_compute_data):
     cache_hit = response is not None
     if response is None:
         data = func_compute_data()
+        print('DATA')
+        print(data)
         response = json.dumps(data, cls=DjangoJSONEncoder)
         cache.set(cache_key, response, timeout=MONTH_TIMEOUT)
 

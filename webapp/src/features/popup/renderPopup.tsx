@@ -42,7 +42,7 @@ export function getRenderPopupLayer<Properties>({
 }: {
   Element: FC<RenderPopupProps<Properties>>;
   toggleShiftSize: IndicatorPopupHeaderProps["toggleShiftSize"];
-  getExternalData: ExternalDataFetcher;
+  getExternalData?: ExternalDataFetcher;
 }) {
   return (properties: Properties, metadata: LayerMetadata) => {
     const container = document.createElement("div");

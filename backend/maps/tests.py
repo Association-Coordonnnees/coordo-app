@@ -9,6 +9,7 @@ import pandas as pd
 from django.contrib.auth.models import Permission
 from django.contrib.auth import get_user_model
 from django.core.cache import caches
+from django.core.serializers.json import DjangoJSONEncoder
 from django.test import TestCase, SimpleTestCase, override_settings
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
@@ -16,6 +17,7 @@ from rest_framework.test import APIClient, APIRequestFactory
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from maps.stats import mrp_mean
+from maps.services.user_map import get_user_map
 from maps.views import map_view
 
 
@@ -54,6 +56,13 @@ class MapViewCacheTest(SimpleTestCase):
 
 
 class SerializationTest(SimpleTestCase):
+    def test_map_style_is_serializable_with_django_json_encoder(self):
+        style = get_user_map(None).handle_request("GET", "style", b"")
+
+        payload = json.dumps(style, cls=DjangoJSONEncoder)
+
+        self.assertIn('"rapports_campements"', payload)
+
     def test_mrp_mean_returns_json_serializable_values(self):
         df = pd.DataFrame(
             {

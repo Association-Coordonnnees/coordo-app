@@ -10,7 +10,7 @@ export const LANGUAGES = {
 
 export const I18N_FALLBACK_LNG = LANGUAGES.FRENCH;
 
-const NAMESPACES = ["all4trees", "common", "seed"];
+const NAMESPACES = ["all4trees", "common", "seed", "carto-campement"];
 
 i18n
   /** Passes i18n down to react-i18next */

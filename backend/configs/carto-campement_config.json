@@ -1,0 +1,73 @@
+{
+  "layers": [
+    {
+      "id": "openstreetmap",
+      "type": "xyzservices",
+      "provider": "OpenStreetMap.France"
+    },
+    {
+      "id": "villages",
+      "type": "openmaptiles",
+      "layer": "place",
+      "filters": {
+        "class": "village"
+      }
+    },
+    {
+      "id": "towns",
+      "type": "openmaptiles",
+      "layer": "place",
+      "filters": {
+        "class": "town"
+      }
+    },
+    {
+      "id": "boundaries",
+      "type": "openmaptiles",
+      "layer": "boundary",
+      "filters": {
+        "admin_level": 2
+      },
+      "style": {
+        "paint": {
+          "line-color": "hsl(248,7%,66%)"
+        }
+      }
+    },
+    {
+      "id": "rapports_campements",
+      "type": "datapackage",
+      "path": "../catalog/carto-campement",
+      "resource": "rapports_passage",
+      "layerType": "circle",
+      "columns": {
+        "id": "GlobalID",
+        "nom_asso": "nom_association_ou_collectif",
+        "report_date": "report_date",
+        "camp": "camp",
+        "type_maraude": "type_maraude",
+        "camp_commo": "campements.camp_commo",
+        "code_postal": "campements.code_posta",
+        "ville": "campements.ville",
+        "camp_loc": "campements.camp_locat"
+    },
+      "popup": {
+        "trigger": "click"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "type": "compass",
+      "position": "top-left"
+    },
+    {
+      "type": "layer",
+      "position": "top-right"
+    },
+    {
+      "type": "scale",
+      "position": "bottom-left"
+    }
+  ]
+}

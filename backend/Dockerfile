@@ -76,4 +76,4 @@ USER 65532:65532
 EXPOSE 8000
 
 # Run Gunicorn as the production WSGI server.
-CMD ["gunicorn", "all4trees.wsgi:application", "--bind", "0.0.0.0:8000"]
+CMD ["gunicorn", "carto-campement.wsgi:application", "--bind", "0.0.0.0:8000"]

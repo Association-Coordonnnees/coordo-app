@@ -95,7 +95,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "all4trees.urls"
+ROOT_URLCONF = "carto-campement.urls"
 
 TEMPLATES = [
     {
@@ -112,7 +112,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "all4trees.wsgi.application"
+WSGI_APPLICATION = "carto-campement.wsgi.application"
 
 
 # Database

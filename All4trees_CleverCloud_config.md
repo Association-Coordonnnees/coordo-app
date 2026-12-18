@@ -77,13 +77,13 @@ paramètres communiqués. Les secrets ne sont pas inclus.
 | `CC_APP_FOLDER`               | `backend`                                        | Indique le sous-dossier de l'application dans le dépôt. |
 | `CC_PYTHON_VERSION`           | `3.14`                                           | Version majeure de Python utilisée par Clever Cloud. |
 | `CC_PRE_RUN_HOOK`    | `cd backend && uv run python manage.py migrate --noinput && uv run python manage.py collectstatic --noinput`   | Commande exécutée avant le build de l'application : effectue les migrations éventuelles et collecte les fichiers statiques | 
-| `CC_PYTHON_UV_RUN_COMMAND`    | `uv run gunicorn --bind 0.0.0.0:8080 --workers 5 --threads 1 --timeout 120 --access-logfile  --error-logfile - all4trees.wsgi:application`                                      | Commande de démarrage. `uv run` utilise l'environnement et le lockfile du projet ; Gunicorn sert l'application WSGI Django.|
+| `CC_PYTHON_UV_RUN_COMMAND`    | `uv run gunicorn --bind 0.0.0.0:8080 --workers 5 --threads 1 --timeout 120 --access-logfile  --error-logfile - carto-campement.wsgi:application`                                      | Commande de démarrage. `uv run` utilise l'environnement et le lockfile du projet ; Gunicorn sert l'application WSGI Django.|
  ----------------------------------------------------------------------------------------------------------------------------
 
 **Remarques sur les variables Django :**
 
 -   Les variables `DJANGO_ALLOWED_HOSTS`, `DJANGO_CORS_ALLOWED_ORIGINS`
-    et `DJANGO_CSRF_TRUSTED_ORIGINS` sont lues par [le fichier settings.py](./backend/all4trees/settings.py)
+    et `DJANGO_CSRF_TRUSTED_ORIGINS` sont lues par [le fichier settings.py](./backend/carto-campement/settings.py)
 -   `FS_BUCKET_URL` et `POSTGRESQL_HOST` sont fournies par les add-ons CleverCloud. 
 -   La commande `CC_PYTHON_UV_RUN_COMMAND` utilisant Gunicorn a été configurée avec l'aide de l'article suivant : [https://djangoproject.in/blog/gunicorn-configuration/#worker-classes-sync-gthread-and-uvicorn](https://djangoproject.in/blog/gunicorn-configuration/#worker-classes-sync-gthread-and-uvicorn)
 -

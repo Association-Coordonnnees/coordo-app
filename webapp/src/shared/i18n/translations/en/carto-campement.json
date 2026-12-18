@@ -1,0 +1,11 @@
+{
+  "indicator": {
+    "asso": "Nom de l'association ou collectif",
+    "camp": "Nom du campement",
+    "title": "Infos",
+    "typeMaraude": "Type de maraude"
+  },
+  "popup": {
+    "title": "Rapport de passage"
+  }
+}

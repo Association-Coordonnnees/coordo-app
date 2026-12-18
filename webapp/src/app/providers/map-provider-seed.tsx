@@ -1,7 +1,7 @@
 import { type ReactNode, useCallback, useRef, useState } from "react";
 
 import { API_URL } from "@shared/api/client";
-import { MapContext } from "@shared/contexts/map-context-seed";
+import { MapContext } from "@shared/contexts/default-map-context";
 import { useLocalStorage } from "@shared/hooks/use-local-storage";
 import { createMap, EVENTS } from "@shared/lib/coordo";
 

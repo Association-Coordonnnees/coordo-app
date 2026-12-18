@@ -6,7 +6,7 @@ import { ExternalDataFetcherBoundary } from "@features/external-data/suspense-bo
 import type { RenderPopupProps } from "../renderPopup";
 
 type PopupProps = {
-  getExternalData: ExternalDataFetcher;
+  getExternalData?: ExternalDataFetcher;
   PopupContent: FC<RenderPopupProps<any>>;
   childrenProps: any;
 };
@@ -23,9 +23,12 @@ export const Popup: FC<PopupProps> = ({
        * so the fetcher is built by the map widget and passed down rather than
        * derived from useApi() here.
        */}
-      <ExternalDataFetcherBoundary fetcher={getExternalData}>
+      {getExternalData && (<ExternalDataFetcherBoundary fetcher={getExternalData}>
         <PopupContent {...childrenProps} />
-      </ExternalDataFetcherBoundary>
+      </ExternalDataFetcherBoundary>)}
+      {!getExternalData && (
+        <PopupContent {...childrenProps} />
+      )}
     </div>
   );
 };

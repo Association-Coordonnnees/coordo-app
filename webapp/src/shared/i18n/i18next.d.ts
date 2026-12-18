@@ -4,6 +4,7 @@ import "i18next";
 import type all4trees from "./translations/fr/all4trees.json";
 import type common from "./translations/fr/common.json";
 import type seed from "./translations/fr/seed.json";
+import type carto_campement from "./translations/fr/carto-campement.json"
 
 // import namespace2 from "./translations/fr/namespace2.json"
 
@@ -17,6 +18,7 @@ declare module "i18next" {
       all4trees: typeof all4trees;
       common: typeof common;
       seed: typeof seed;
+      carto_campement: typeof carto_campement;
     };
   }
 }

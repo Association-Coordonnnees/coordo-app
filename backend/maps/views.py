@@ -8,11 +8,9 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 
 from . import stats
-from .constants import FILTERS, LAYER_INVENTAIRE_FOR, MAP, STYLE_PATH, CACHE_KEY_BY_VIEW, CALCULATION_FILTERS
+from .constants import LAYER_INVENTAIRE_FOR, MAP, STYLE_PATH, CACHE_KEY_BY_VIEW
 from .datapackage_manager import DatapackageManager
 from .services.cache import get_or_set_cached_response
-from .services.calculation_filters import get_calculation_filters
-from .services.filters import get_all4trees_filters
 from .services.user_map import get_user_map
 
 @api_view(['GET', 'POST'])
@@ -28,10 +26,12 @@ def map_view(request, subpath):
 
     else:
         cache_key = CACHE_KEY_BY_VIEW[MAP].format(user_id=request.user.id or "public")
+        print("BEFORE")
         response = get_or_set_cached_response(
             cache_key,
             lambda: get_user_map(request.user).handle_request(request.method, subpath, request.body)
         )
+        print(response)
         return HttpResponse(response, content_type="application/json")
 
 @api_view(['GET'])
@@ -55,29 +55,25 @@ def dashboard_view(request, layer_id):
 @authentication_classes([JWTAuthentication])
 def get_filters(request):
     """
+    NOT SUPPORTED YET
     Return filters values to be used frontend side for coordo filtering.
     Cache the response for a month to avoid recomputing the filters on every request.
     """
-    cache_key = CACHE_KEY_BY_VIEW[FILTERS].format(user_id=request.user.id or "public")
-    response = get_or_set_cached_response(
-        cache_key,
-        lambda: get_all4trees_filters(get_user_map(request.user))
-    )
-    return HttpResponse(response, content_type="application/json")
+    return Response({
+        "error": f'Filters not yet supported'
+    }, status=status.HTTP_501_NOT_IMPLEMENTED)
 
 @api_view(['GET'])
 @authentication_classes([JWTAuthentication])
 def get_calculation_filters_view(request):
     """
+    NOT SUPPORTED YET
     Return the options of the enquete layer's calculation filters,
     which restrict the raw rows before the layer aggregates them.
     """
-    cache_key = CACHE_KEY_BY_VIEW[CALCULATION_FILTERS].format(user_id=request.user.id or "public")
-    response = get_or_set_cached_response(
-        cache_key,
-        lambda: get_calculation_filters()
-    )
-    return HttpResponse(response, content_type="application/json")
+    return Response({
+        "error": f'Filters not yet supported'
+    }, status=status.HTTP_501_NOT_IMPLEMENTED)
 
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
